@@ -47,6 +47,10 @@ class DataStore[T: FastAsCodeModel]:
         for field in getattr(item, 'resolvable_fields', []):
             self._resolve_field(item, field, database, parent_item)
 
+        after_resolve = getattr(item, 'after_resolve', None)
+        if callable(after_resolve):
+            after_resolve()
+
         for obj in getattr(item, 'resolvable_children', []):
             values = getattr(item, obj)
             if not isinstance(values, list):
