@@ -33,10 +33,6 @@ class DataStore[T: FastAsCodeModel]:
         """Retrieve all objects from the database."""
         return self._data
 
-    def __len__(self) -> int:
-        """Get the length of the store."""
-        return len(self._data)
-
     def _resolve_item(
         self,
         item: FastAsCodeModel,
