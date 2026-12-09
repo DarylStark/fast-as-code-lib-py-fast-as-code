@@ -67,6 +67,7 @@ class SubModel(BaseModel):
 
     # Resolved objects
     my_model_2_obj: MyModel2 | None = None
+    my_model_3_obj: MyModel3 | None = None
 
     resolvable_fields: ClassVar[list[ResolvableField]] = [
         ResolvableField(
@@ -76,6 +77,8 @@ class SubModel(BaseModel):
             'my_model3_objs_backlinks',
         )
     ]
+
+    resolvable_parent_fields: ClassVar[tuple[str, ...]] = ('my_model_3_obj',)
 
 
 class MyModel3(FastAsCodeModel):
