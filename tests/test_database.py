@@ -288,3 +288,12 @@ def test_populating_back_reference_returns_for_none_intermediate() -> None:
     DataStore()._populate_back_reference(  # noqa: SLF001
         backlink_item, related_obj, field, parent_item=None
     )
+
+
+def test_after_resolve_method(database: Database) -> None:
+    """Test if the `after` resolve` method is ran."""
+    obj_1_1 = MyModel1(name='Testname 2')
+    database.add_object('mymodel_1.obj_1_1', obj_1_1)
+    assert not obj_1_1.after_resolve_ran
+    database.resolve_all()
+    assert obj_1_1.after_resolve_ran

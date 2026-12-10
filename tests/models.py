@@ -47,6 +47,12 @@ class MyModel1(FastAsCodeModel):
         ),
     ]
 
+    after_resolve_ran: bool = False
+
+    def after_resolve(self) -> None:
+        """Do something after resolve."""
+        self.after_resolve_ran = True
+
 
 class MyModel2(FastAsCodeModel):
     """Second test model."""
