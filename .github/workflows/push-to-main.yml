@@ -5,8 +5,10 @@ on:
   push:
     branches:
       - main
-      - dev
 
 jobs:
   ci:
     uses: ./.github/workflows/ci.yml
+  cd:
+    uses: ./.github/workflows/cd.yml
+    needs: ci

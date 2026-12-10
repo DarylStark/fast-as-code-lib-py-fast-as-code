@@ -1,0 +1,20 @@
+name: CD
+
+on:
+  workflow_call:
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    env:
+      UV_PUBLISH_TOKEN: ${{ secrets.UV_PUBLISH_TOKEN }}
+    steps:
+      - name: Install the latest version of uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          version: "latest"
+      - uses: actions/checkout@v7
+      - name: Build and publish
+        run: |
+          uv build
+          uv publish
