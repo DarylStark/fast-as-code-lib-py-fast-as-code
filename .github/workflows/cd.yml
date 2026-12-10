@@ -2,6 +2,9 @@ name: CD
 
 on:
   workflow_call:
+    secrets:
+      UV_PUBLISH_TOKEN:
+        required: true
 
 jobs:
   build-and-publish:

@@ -12,3 +12,5 @@ jobs:
   cd:
     uses: ./.github/workflows/cd.yml
     needs: ci
+    secrets:
+      UV_PUBLISH_TOKEN: ${{ secrets.UV_PUBLISH_TOKEN }}
